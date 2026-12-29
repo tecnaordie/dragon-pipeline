@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+work/
+models/
+ref/
+tmp/
+qa/
+.blender.lock
+*.dll
+*.exp
+*.lib
+*.obj

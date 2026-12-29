@@ -1,0 +1,7 @@
+numpy
+scipy
+pillow
+numba
+shapely
+opencv-python
+OpenImageIO

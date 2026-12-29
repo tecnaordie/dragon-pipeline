@@ -1,0 +1,7 @@
+"""Named cell sets for soft.py"""
+FACE = ['idle:eye_L:1/.05/.35:.1:rel', 'idle:eye_R:-1/.05/.35:.1:rel', 'idle:eye_L:.35/.0/1:.1:rel', 'idle:eye_R:-.35/.0/1:.1:rel',
+        'roar@1.2:jaw+0/0/.05:0/-.1/1:.2:rel', 'roar@1.2:jaw+0/0/.05:.7/.1/.8:.2:rel', 'roar@1.2:jaw+0/0/.05:1/0/.2:.2:rel', 'roar@1.2:jaw+0/0/.05:-1/0/.2:.2:rel', 'roar@1.2:jaw+0/0/.05:0/.55/1:.2:rel', 'roar@1.2:jaw+0/0/.05:0/-.6/1:.2:rel']
+TWIN = ['idle:eye_L:.9/.5/.4:.12:rel', 'idle:eye_R:-.9/.5/.4:.12:rel', 'idle:eye_L:.9/-.5/.4:.12:rel', 'idle:eye_R:-.9/-.5/.4:.12:rel', 'idle:eye_L:.8/0/-.5:.12:rel', 'idle:eye_R:-.8/0/-.5:.12:rel', 'idle:jaw+0/0/.05:0/0/1:.2:rel', 'idle:jaw+0/0/.05:.8/0/.5:.2:rel', 'idle:jaw+0/0/.05:-.8/0/.5:.2:rel',
+        'roar@1.2:jaw+0/0/.05:-.7/.1/.8:.2:rel', 'roar@1.2:jaw+0/0/.05:.7/-.4/.8:.2:rel', 'roar@1.2:jaw+0/0/.05:-.7/-.4/.8:.2:rel', 'roar@1.2:jaw+0/0/.05:0/.1/1:.12:rel', 'blink@.18:eye_L:1/.05/.5:.1:rel', 'blink@.18:eye_R:-1/.05/.5:.1:rel']
+FACE2 = ['idle:eye_L:.7/.0/.7:.13:rel', 'idle:eye_R:-.7/.0/.7:.13:rel', 'roar@1.2:jaw+0/0/.05:0/-.1/1:.18:rel', 'roar@1.2:jaw+0/0/.05:.7/.2/.7:.18:rel', 'roar@1.2:jaw+0/0/.05:0/-.6/1:.18:rel']
+BODY = [f'{c}::{d}:1' for c in ('idle@0', 'glide@0', 'wing_flap_loop@0', 'wing_flap_loop@.3', 'wing_flap_loop@.5', 'wing_flap_loop@.7', 'sleep@1', 'run@.2') for d in ('0/.3/1', '0/.3/-1', '1/.2/.1', '-1/.2/.1', '.7/.7/-.7', '-.7/.7/-.7', '0/1/.01', '0/-1/.01', '.7/-.4/.7', '-.7/-.4/.7')]

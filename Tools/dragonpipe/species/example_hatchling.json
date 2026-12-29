@@ -1,0 +1,90 @@
+{
+ "src": "models/dragon.glb",
+ "ref": "ref/turnaround.png",
+ "work_dir": "work/example_hatchling/_work",
+ "out_dir": "work/example_hatchling/final",
+ "ground_y": -0.6591969728469849,
+ "facing": "+Z",
+ "name": "ExampleHatchling",
+ "wing_fingers": 3,
+ "pupil_shape": "round",
+ "iris_rad": 0.66,
+ "pupil_rad": 0.37,
+ "claw_rgb": [
+  129,
+  81,
+  56
+ ],
+ "horn_rgb": [
+  142,
+  82,
+  53
+ ],
+ "body_width": 2.0,
+ "mouth": {
+  "target": [
+   0,
+   0.099,
+   0.884
+  ],
+  "crease_y_center": 0.088
+ },
+ "eyes": {
+  "L": {
+   "center": [
+    0.118,
+    0.263,
+    0.698
+   ],
+   "axis": [
+    0.64,
+    0,
+    0.768
+   ],
+   "target": [
+    0.16,
+    0.266,
+    0.786
+   ],
+   "width": 0.3,
+   "res": 800,
+   "radius_range": [
+    0.065,
+    0.135
+   ],
+   "clip_sphere": 0.96,
+   "gaze_offset": [
+    -0.04,
+    0.004
+   ]
+  },
+  "R": {
+   "center": [
+    -0.118,
+    0.263,
+    0.698
+   ],
+   "axis": [
+    -0.64,
+    0,
+    0.768
+   ],
+   "target": [
+    -0.16,
+    0.266,
+    0.786
+   ],
+   "width": 0.3,
+   "res": 800,
+   "radius_range": [
+    0.065,
+    0.135
+   ],
+   "clip_sphere": 0.96,
+   "gaze_offset": [
+    0.04,
+    0.004
+   ]
+  }
+ }
+}
