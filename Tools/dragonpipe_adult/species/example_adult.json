@@ -1,0 +1,48 @@
+{
+ "species": "example_adult",
+ "walk": {
+  "frames": 36,
+  "stance": 0.58,
+  "travel": 0.235,
+  "lift": 0.094
+ },
+ "run": {
+  "frames": 20,
+  "stance": 0.4,
+  "travel": 0.31,
+  "lift": 0.138
+ },
+ "wing": {
+  "fold_sweep": 51,
+  "fold_lean": -19,
+  "fold_roll": 11,
+  "spread_sweep": -27,
+  "spread_twist": 57,
+  "spread_roll": -22
+ },
+ "sleep": {
+  "drop": 0.3,
+  "turn": 38.041,
+  "neck": 122.749,
+  "tail": -217.121,
+  "chin_clearance": 0.032,
+  "elbow": -0.646,
+  "wrist": -14.182,
+  "ray_inner": 3.916,
+  "ray_outer": -6.413,
+  "drape_pitch": 30.0,
+  "head_turn": 98.941,
+  "look": -64.454,
+  "tail_up": 19.279,
+  "wing_sweep": 71.569,
+  "wing_lean": -75.0,
+  "wing_roll": 35.955,
+  "wing_follow": -0.177,
+  "wing_asym": 11.593,
+  "front_z": 0.168,
+  "hind_z": 0.052
+ },
+ "jaw_open": 32,
+ "lid_overlap": 1.25,
+ "altitude": 0.54
+}

@@ -1,0 +1,234 @@
+{
+ "src": "models/adult.glb",
+ "ref": "ref/turnaround.png",
+ "work_dir": "work/example_adult/_work",
+ "out_dir": "work/example_adult/final",
+ "ground_y": -0.5324000120162964,
+ "facing": "+Z",
+ "name": "ExampleAdult",
+ "wing_fingers": 4,
+ "pupil_shape": "round",
+ "iris_rad": 0.66,
+ "pupil_rad": 0.37,
+ "claw_rgb": [
+  95,
+  90,
+  85
+ ],
+ "horn_rgb": [
+  150,
+  140,
+  125
+ ],
+ "body_width": 2.0,
+ "mouth": {
+  "target": [
+   0,
+   0.21,
+   0.72
+  ],
+  "crease_y_center": 0.21,
+  "tongue_drop": 0.014,
+  "tongue_scale": 0.8,
+  "zmin": 0.5,
+  "corner_win": [
+   0.2,
+   0.26
+  ],
+  "open": {
+   "hinge": [
+    0,
+    0.225,
+    0.585
+   ],
+   "line": [
+    [
+     0.58,
+     0.232
+    ],
+    [
+     0.64,
+     0.262
+    ],
+    [
+     0.655,
+     0.257
+    ],
+    [
+     0.69,
+     0.24
+    ],
+    [
+     0.72,
+     0.226
+    ],
+    [
+     0.76,
+     0.212
+    ],
+    [
+     0.8,
+     0.215
+    ]
+   ],
+   "lip_y": 0.23,
+   "crease_z": 0.7,
+   "tongue_z": [
+    0.62,
+    0.72
+   ],
+   "tongue_y": 0.21,
+   "corner": [
+    0.05,
+    0.25,
+    0.655
+   ],
+   "width": 0.003
+  }
+ },
+ "eyes": {
+  "L": {
+   "center": [
+    -0.008,
+    0.305,
+    0.578
+   ],
+   "axis": [
+    0.6,
+    0.0,
+    0.8
+   ],
+   "target": [
+    0.088,
+    0.305,
+    0.706
+   ],
+   "width": 0.12,
+   "res": 720,
+   "radius_range": [
+    0.055,
+    0.12
+   ],
+   "clip_sphere": 0.96,
+   "gaze_offset": [
+    -0.015,
+    0.0
+   ],
+   "dark_thr": 38,
+   "close_it": 2,
+   "contour_mode": "notskin",
+   "skin_dist": 70
+  },
+  "R": {
+   "center": [
+    0.008,
+    0.305,
+    0.578
+   ],
+   "axis": [
+    -0.6,
+    0.0,
+    0.8
+   ],
+   "target": [
+    -0.088,
+    0.305,
+    0.706
+   ],
+   "width": 0.12,
+   "res": 720,
+   "radius_range": [
+    0.055,
+    0.12
+   ],
+   "clip_sphere": 0.96,
+   "gaze_offset": [
+    0.015,
+    0.0
+   ],
+   "dark_thr": 38,
+   "close_it": 2,
+   "contour_mode": "notskin",
+   "skin_dist": 70
+  }
+ },
+ "face_box": [
+  0.12,
+  0.1,
+  0.4,
+  0.45
+ ],
+ "animation": {
+  "motion_scale": 0.94,
+  "sleep": {
+   "drop": 0.075,
+   "spine_yaw": 28,
+   "neck_yaw": 55,
+   "neck_pitch": 22,
+   "head": [
+    12,
+    12,
+    0
+   ],
+   "tail_yaw": -155,
+   "fold": 0.8
+  },
+  "wing_keys": {
+   "fold": {
+    "upper": [
+     0.4,
+     -0.1,
+     -0.9
+    ],
+    "fore": [
+     0.4,
+     0.35,
+     0.6
+    ],
+    "hand": [
+     0.2,
+     -0.1,
+     -1
+    ],
+    "fingers": [
+     [
+      0.2,
+      -0.6,
+      -0.8
+     ],
+     [
+      0.2,
+      -0.45,
+      -0.88
+     ],
+     [
+      0.2,
+      -0.3,
+      -0.94
+     ],
+     [
+      0.2,
+      -0.12,
+      -0.98
+     ]
+    ]
+   }
+  }
+ },
+ "iris_rgb": [
+  215,
+  200,
+  90
+ ],
+ "iris_delta": [
+  70,
+  80,
+  50
+ ],
+ "iris_glow": [
+  235,
+  225,
+  120
+ ],
+ "mane_dist_rule": 0.16
+}

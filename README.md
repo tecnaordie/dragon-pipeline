@@ -126,11 +126,25 @@ Each script explains its arguments at the top of the file. Set `DRAGONPIPE_SPECI
 | Clean-up of a finished model | `adult_neckclean.py`, `adult_spotclean.py`, `adult_mixweights.py` |
 | Sleep pose search | `sleep_fit.py`, `collide_fit.py`, `overlap_fit.py` |
 
-Treat this part as reference code, not a ready tool:
+### Build an adult
 
-- It has **not been run** from this repository.
-- No adult settings file is included; `species/` is empty.
-- `adult.py` loads `native.dll`. Build it in `Tools/dragonpipe_adult` from an "x64 Native Tools" prompt: `cl /std:c++17 /LD /O2 /EHsc native.cpp /Fe:native.dll` (checked with Visual Studio 2022).
+Run the main pipeline first, then the adult steps:
+
+1. Build `native.dll` in `Tools/dragonpipe_adult` from an "x64 Native Tools" prompt:
+   `cl /std:c++17 /LD /O2 /EHsc native.cpp /Fe:native.dll` (checked with Visual Studio 2022).
+2. Put your adult model at `models/adult.glb`.
+3. In `Tools/dragonpipe`: `python run.py example_adult all`
+4. In `Tools/dragonpipe_adult`: `python run.py example_adult game hero check`
+5. Set `DRAGONPIPE_SPECIES=example_adult`, then make the sleep clip:
+   `python adult_sleep.py example_adult <in_game.glb> <out_game.glb>`
+
+Results are in `work/example_adult/final_v2/`. Do not skip step 5: the sleep clip from step 4 tears the wings apart.
+
+![Adult sleep pose after step 5](images/adult_sleep.jpg)
+
+Steps 3 to 5 were run from this repository on one model.
+
+**Not tested:** the saddle and all other scripts in the table. The saddle needs a saddle size file that is not included, so the example settings have no `saddle` entry.
 
 ## How it works
 
@@ -147,7 +161,7 @@ It is a fixed chain of steps.
 
 - `Tools/dragonpipe` (young dragons): run end to end from this repository on one model, all 22 steps, about 35 minutes.
 - `Tools/dragonforge` and the joint seeding: run from this repository on one model, up to the skeleton overlay.
-- `Tools/dragonpipe_adult`: included as is, **not tested** from this repository (see above).
+- `Tools/dragonpipe_adult`: build and sleep clip run on one adult model; saddle and the other tools not tested.
 - Tested on Windows only.
 
 ## Licence
