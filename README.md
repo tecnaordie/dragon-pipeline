@@ -106,7 +106,7 @@ Treat this part as reference code, not a ready tool:
 
 - It has **not been run** from this repository.
 - No adult settings file is included; `species/` is empty.
-- `adult.py` loads `native.dll`, built from `native.cpp`. With the Visual Studio C++ tools, `cl /LD /O2 /EHsc native.cpp /Fe:native.dll` should build it (not verified).
+- `adult.py` loads `native.dll`. Build it in `Tools/dragonpipe_adult` from an "x64 Native Tools" prompt: `cl /std:c++17 /LD /O2 /EHsc native.cpp /Fe:native.dll` (checked with Visual Studio 2022).
 
 ## How it works
 
