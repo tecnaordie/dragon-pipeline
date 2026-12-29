@@ -1,6 +1,6 @@
 # dragon-pipeline
 
-Turns a raw AI-generated dragon mesh into a rigged, animated, game-ready model. One command runs the whole chain. Python and Blender.
+Turns a raw dragon mesh into a rigged, animated, game-ready model. One command runs the whole chain. Python and Blender.
 
 ![Walk, wing flap and roar clips on three dragons](showcase.gif)
 
@@ -117,7 +117,7 @@ Treat this part as reference code, not a ready tool:
 5. Generates the animation clips and renders a pose test.
 6. Bakes the low-poly proxy and LODs, then exports glTF and FBX.
 
-It is a fixed chain of steps, not an AI agent.
+It is a fixed chain of steps.
 
 ## Status
 
