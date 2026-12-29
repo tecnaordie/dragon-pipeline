@@ -54,6 +54,60 @@ This part is done by eye. The pipeline cannot guess where your dragon's eyes and
 
 The numbers in the example files belong to one particular mesh. No model or texture is included.
 
+## Animations
+
+Made by the main run (all 12 produced in the test run):
+
+| Clip | Length | What it is |
+|---|---|---|
+| `idle` | 3.0 s | standing, breathing |
+| `walk` | 1.0 s | walk cycle |
+| `run` | 0.6 s | run cycle |
+| `sleep` | 4.0 s | sleeping loop |
+| `roar` | 2.0 s | roar |
+| `wing_flap_loop` | 0.8 s | wing beat loop |
+| `takeoff` | 1.5 s | leaving the ground |
+| `glide` | 2.0 s | gliding |
+| `land` | 1.5 s | landing |
+| `eat_headshake` | 2.5 s | eating, head shake |
+| `tail_wag` | 1.3 s | tail wag |
+| `blink` | 0.4 s | blink |
+
+Lengths are for a young dragon. Adults use the same clips at a slower pace.
+
+Extra clips, added to a finished model by separate scripts (not part of the main run, **not tested** from this repository):
+
+| Script | Clips |
+|---|---|
+| `dragonpipe/more_clips.py` (adults) | `dive`, `hover`, `bank_l`, `bank_r` |
+| `dragonpipe/more_clips.py` (young) | `pounce`, `scared`, `whine`, `sniff`, `sit` |
+| `dragonpipe_adult/rest_clips.py` | `sit_down`, `sit`, `lie_down`, `lie`, `wake` |
+| `dragonpipe_adult/idle2.py` | `idle2`, `idle3`, `idle4` (wings folded in different ways) |
+| `dragonpipe_adult/adult_sleep.py` | a curled sleep built from the adult's own proportions |
+
+Each script explains its arguments at the top of the file. Set `DRAGONPIPE_SPECIES` to your settings name before running them.
+
+## Adult dragons
+
+`Tools/dragonpipe_adult` builds on the model and helpers of `Tools/dragonpipe` and adds what a large, rideable dragon needs:
+
+| Area | Scripts |
+|---|---|
+| Build and check | `run.py`, `pipeline.py`, `adult.py`, `proof.py`, `delivery.py` |
+| Saddle: 6 extra bones and seat placement | `saddle_fit.py`, `adult_sockets.py` |
+| Eyes, eyelids and teeth | `adult_eyes.py`, `adult_teethcut.py`, `mouth.py` |
+| Wing bones on the visible wing struts | `strut_trace.py`, `strut_rig.py`, `strut_overlay.py` |
+| Folded wings | `fold_solve.py`, `fold_tight.py`, `wing_floor.py`, `fold_check.py` |
+| Legs and gait | `legs.py`, `gait_fix.py`, `leg_check.py` |
+| Clean-up of a finished model | `adult_neckclean.py`, `adult_spotclean.py`, `adult_mixweights.py` |
+| Sleep pose search | `sleep_fit.py`, `collide_fit.py`, `overlap_fit.py` |
+
+Treat this part as reference code, not a ready tool:
+
+- It has **not been run** from this repository.
+- No adult settings file is included; `species/` is empty.
+- `adult.py` loads `native.dll`, built from `native.cpp`. With the Visual Studio C++ tools, `cl /LD /O2 /EHsc native.cpp /Fe:native.dll` should build it (not verified).
+
 ## How it works
 
 1. Ingests the mesh and measures it.
@@ -68,7 +122,7 @@ It is a fixed chain of steps, not an AI agent.
 ## Status
 
 - `Tools/dragonpipe` (young dragons): run end to end from this repository on one model, all 22 steps, about 35 minutes.
-- `Tools/dragonpipe_adult` (adult dragons, saddle fitting, folded wings): included as is, **not tested** from this repository. `native.cpp` is a Windows helper you have to compile yourself.
+- `Tools/dragonpipe_adult`: included as is, **not tested** from this repository (see above).
 - Tested on Windows only.
 
 ## Licence
