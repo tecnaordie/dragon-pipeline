@@ -8,6 +8,24 @@ Turns a raw dragon mesh into a rigged, animated, game-ready model. One command r
 
 **Runs fully on your computer.** No API, account, token or internet connection is needed.
 
+## Step by step, in pictures
+
+**1. Measure the raw mesh.** The tool finds the spine (red), legs (green), head (teal) and wings (blue). Front, side and top view, young dragon:
+
+![Measurement of a young dragon](images/measure_young.jpg)
+
+The same tool on an adult. The wing root guess (purple) sits too high here and needs a manual fix:
+
+![Measurement of an adult dragon](images/measure_adult.jpg)
+
+**2. Build the skeleton.** Joints seeded from the measurement, drawn over the model for checking:
+
+![Skeleton drawn over the model](images/skeleton.jpg)
+
+**3. Test the result.** The pipeline poses the finished rig and renders it: wings open, sit, roar, neck turns, tail curl, mouth and blink.
+
+![Pose test of the rigged dragon](images/pose_test.jpg)
+
 ## What you get
 
 For one input mesh:
