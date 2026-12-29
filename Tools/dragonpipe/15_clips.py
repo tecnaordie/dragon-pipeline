@@ -187,7 +187,7 @@ def tail_wag(t, u):
                  wings(wmix(WREST, WFOLD, 0.1)))
 
 def blink(t, u):
-    c = ease(u / 0.25) if u < 0.25 else 1.0 if u < 0.5 else 1 - ease((u - 0.5) / 0.5)   # fast close, hold, slower open (moonfix)
+    c = ease(u / 0.25) if u < 0.25 else 1.0 if u < 0.5 else 1 - ease((u - 0.5) / 0.5)   # fast close, hold, slower open
     return lids(1.12 * c, 1.12 * c)
 
 CLIPS = {'idle': (90, True, idle), 'walk': (32, True, walk), 'run': (20, True, run), 'sleep': (120, True, sleep),

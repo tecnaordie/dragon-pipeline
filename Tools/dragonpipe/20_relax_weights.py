@@ -1,4 +1,4 @@
-"""Data-driven weight repair (from the Moon fix): measure edge stretch of the hero body over all clips, relax the skin weights only around
+"""Data-driven weight repair: measure edge stretch of the hero body over all clips, relax the skin weights only around
 stretched edges (implicit diffusion, 12 hops), repeat.  Run after 12_weights + 15_clips, then rebuild: 16_build_gltf.py hero / game.
 usage: py 20_relax_weights.py [iterations=4] [thr=2.0] [frames_per_clip=8] [hops=12] [tau=400] [min_edge_m=0.0005]
 in/out: WORK/weights.npz (the first run keeps WORK/weights_orig.npz and always restarts from it), qa/relax_log.json.

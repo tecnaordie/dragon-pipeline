@@ -9,7 +9,7 @@ from scipy import ndimage as nd
 from PIL import Image, ImageDraw
 
 p = np.load(WORK / 'p.npy').astype(np.float64); f = np.load(WORK / 'f.npy').astype(np.int64); wid = np.load(WORK / 'wid.npy')
-DY = CFG['mouth'].get('crease_y_center', 0.065) - 0.065     # mouth height offset vs the Moon default
+DY = CFG['mouth'].get('crease_y_center', 0.065) - 0.065     # mouth height offset vs the default
 X0, X1, Y0, Y1, PX = -0.15, 0.15, 0.02 + DY, 0.16 + DY, 0.00025
 box = (np.abs(p[:, 0]) < 0.17) & (p[:, 1] > 0.0 + DY) & (p[:, 1] < 0.18 + DY) & (p[:, 2] > CFG['mouth'].get('zmin', 0.74))
 fm = box[f].all(1); F = wid[f[fm]]; NV = wid.max() + 1

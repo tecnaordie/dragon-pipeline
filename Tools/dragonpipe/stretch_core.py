@@ -1,4 +1,4 @@
-"""Generic stretch helpers (numpy/scipy). Nothing here is Moon specific: pass in the rig arrays.
+"""Generic stretch helpers (numpy/scipy). Nothing here is model specific: pass in the rig arrays.
   fk_skin(par, LOCAL, REST, t, q)   -> skin matrices [NB,3,4] from per-bone local TRS of one frame (glTF convention, parent space)
   sample_frames(clips, n)           -> [(clip, frame_idx)] evenly spaced, >= n per clip
   edge_list(F, wid)                 -> unique welded edges

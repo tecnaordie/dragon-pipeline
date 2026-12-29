@@ -1,4 +1,4 @@
-"""Wing isolation rule (from the Moon fix, see wing_rule.py): wing_* weights on head/neck/mane/horn/frill/crest vertices become exactly 0.
+"""Wing isolation rule (see wing_rule.py): wing_* weights on head/neck/mane/horn/frill/crest vertices become exactly 0.
 Run right after 12_weights.py. It rewrites WORK/weights.npz and refreshes WORK/weights_orig.npz (the start point of 20_relax_weights.py).
 usage: py 19_wing_zero.py"""
 import numpy as np, shutil

@@ -44,7 +44,7 @@ def lash_curve(Z, FF, dd, RR, E, q, XY, K=1024, deg=4, e=.3):
     """signed angular distance of XY to the line where the shut lids meet (+ = upper lid) and the position along it (-1..1). The line is a low-order
     curve through the rim of the upper lid, measured on a fine raster, so neither the mesh edge nor the texel grid can make steps"""
     s = np.c_[(Z[:, 0]/TMAX+1)*K/2, (1-Z[:, 1]/TMAX)*K/2, -RR]; I = raster(s, FF, K, K, False)[1]; up = (I >= 0) & (dd[I.clip(0)] == E.ix['eyelid_upper_'+q]); lo = (I >= 0) & (dd[I.clip(0)] == E.ix['eyelid_lower_'+q])
-    if np.nonzero(up)[0].mean() > np.nonzero(lo)[0].mean(): up, lo = lo, up                # moon: the bones are named the other way round
+    if np.nonzero(up)[0].mean() > np.nonzero(lo)[0].mean(): up, lo = lo, up                # some rigs: the bones are named the other way round
     xs, ys = [], []
     for x in range(K):
         a, b = np.flatnonzero(up[:, x]), np.flatnonzero(lo[:, x])

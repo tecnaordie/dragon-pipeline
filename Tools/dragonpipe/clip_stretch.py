@@ -1,4 +1,4 @@
-"""(species-agnostic copy of the moonfix tool) Edge stretch of a skinned GLB under each of its clips (numpy only).
+"""Edge stretch of a skinned GLB under each of its clips (numpy only).
 For each clip, >=12 frames (all frames when the clip is shorter): skin the mesh with the clip's own TRS channels (what a viewer does),
 ratio = posed edge length / rest edge length.  Reports per clip: % edges >2x, >3x, max ratio, worst dominant-bone pairs.
 usage: py clip_stretch.py <glb> [--mesh <Name>_Proxy|<Name>_Body] [--edges 300000] [--frames 16] [--json out.json] [--clips a,b]

@@ -1,6 +1,6 @@
-"""Create species/<sp>.json from the example_hatchling template (face/anim defaults) and render gridded probes.
+"""Create species/<sp>.json from the example_hatchling template (face/anim defaults).
 usage: py new_species.py <species_age> <raw glb rel path> <wing_fingers> [ref png rel path]
-Then: set eyes/mouth by eye from WORK/probe/*.png, seed rig with rig_seed.py."""
+Then: set eyes/mouth by eye, seed rig with rig_seed.py."""
 import sys, json, struct, pathlib, subprocess, os
 HERE = pathlib.Path(__file__).resolve().parent; PROJ = HERE.parents[1]
 sp, glb, nf = sys.argv[1], sys.argv[2], int(sys.argv[3])

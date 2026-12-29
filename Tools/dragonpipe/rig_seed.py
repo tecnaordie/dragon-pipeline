@@ -1,5 +1,5 @@
-"""Seed species/<species>.rig.json from a Dragonforge measure.json (landmarks in GLB coordinates).
-usage: rig_seed.py <species_age> <path to measure.json>
+"""Seed species/<species>.rig.json from a measure.json (../dragonforge/measure_model.py) (landmarks in GLB coordinates).
+usage: set DRAGONPIPE_SPECIES=<species_age>, then: py rig_seed.py <path to measure.json>
 Writes the measured parts (spine, neck, tail, legs axes, wing arm/fingers); the rest (toes, horns, frills, face-local bones)
 gets defaults relative to those and MUST be checked on the overlay (11_overlay.py) and edited in the json by hand.
 Wing fingers are re-ordered so that finger 1 is the INNER one (nearest the body), like the rig expects."""

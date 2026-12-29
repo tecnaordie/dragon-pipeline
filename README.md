@@ -42,15 +42,21 @@ Results are written to `work/<name>/`. Finished steps are skipped on the next ru
 
 The model must be a four-legged dragon with two wings, a tail and a face that can open, Y-up and facing +Z. Other creatures need code changes. It does not rig humans.
 
-This part is done by eye. The pipeline cannot guess where your dragon's eyes and joints are.
+The joints are measured for you; the eyes and mouth you set by eye. From `Tools/dragonpipe`:
 
-1. `python new_species.py my_hatchling models/dragon.glb 3` creates the settings file (`3` = wing fingers).
+1. Create the settings file (`3` = wing fingers):
+   `python new_species.py my_hatchling models/dragon.glb 3`
 2. Set the eye and mouth positions in `species/my_hatchling.json`.
-3. Set the joint positions in `species/my_hatchling.rig.json`. Start from the example file.
-4. Run the pipeline, then look at the overlay images in `work/my_hatchling/qa/`. To check the wings, set `DRAGONPIPE_SPECIES=my_hatchling` and run `python wing_overlay.py`.
-5. Correct the joints and rerun with `--force`.
+3. Measure the body. Check the overlay pictures it writes:
+   `python ../dragonforge/measure_model.py ../../models/dragon.glb ../../work/my_hatchling/measure 3`
+4. Turn the measurement into a joint file. Set the `DRAGONPIPE_SPECIES` environment variable to `my_hatchling`, then:
+   `python rig_seed.py ../../work/my_hatchling/measure/measure.json`
+   `python rigpatch_auto.py my_hatchling`
+   `python rig_patch.py my_hatchling`
+5. `python run.py my_hatchling all`, then look at `work/my_hatchling/qa/overlay_sheet.png`. To check the wings, run `python wing_overlay.py`.
+6. Correct the joints in `species/my_hatchling.rig.json` and rerun with `--force`.
 
-`rig_seed.py` can seed the joints from a landmark file (`measure.json`, `landmarks_glb`). The tool that writes that file is not included.
+The measurement gives a first guess, not a finished rig.
 
 The numbers in the example files belong to one particular mesh. No model or texture is included.
 
@@ -110,7 +116,7 @@ Treat this part as reference code, not a ready tool:
 
 ## How it works
 
-1. Ingests the mesh and measures it.
+1. Ingests the mesh and measures it (`Tools/dragonforge` finds the spine, neck, tail, legs and wings).
 2. Cuts open the eyes and mouth and adds eyeballs, gums, tongue and teeth.
 3. Builds the skeleton from the joint file.
 4. Solves skin weights, then relaxes them until the clips stop stretching.
@@ -122,6 +128,7 @@ It is a fixed chain of steps.
 ## Status
 
 - `Tools/dragonpipe` (young dragons): run end to end from this repository on one model, all 22 steps, about 35 minutes.
+- `Tools/dragonforge` and the joint seeding: run from this repository on one model, up to the skeleton overlay.
 - `Tools/dragonpipe_adult`: included as is, **not tested** from this repository (see above).
 - Tested on Windows only.
 
